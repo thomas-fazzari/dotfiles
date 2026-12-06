@@ -4,8 +4,7 @@ return {
     ft = { "cs", "fsharp" },
     keys = { "<F5>", "<F9>" },
     dependencies = {
-      "rcarriga/nvim-dap-ui",
-      "nvim-neotest/nvim-nio",
+      { "igorlfs/nvim-dap-view", version = "1.*" },
     },
     config = function()
       require "configs.dap"

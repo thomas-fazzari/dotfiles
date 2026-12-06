@@ -407,13 +407,14 @@ local highlights = {
   FzfLuaBufFlagCur = { fg = c.sun },
   FzfLuaLiveSym = { fg = c.sun },
 
-  -- which-key
-  WhichKey = { fg = c.sun },
-  WhichKeyGroup = { fg = c.lilac },
-  WhichKeyDesc = { fg = c.fg },
-  WhichKeySeparator = { fg = c.muted },
-  WhichKeyValue = { fg = c.dim },
-  WhichKeyBorder = { fg = c.nr },
+  -- mini.clue
+  MiniClueNextKey = { fg = c.sun },
+  MiniClueNextKeyWithPostkeys = { fg = c.peach },
+  MiniClueDescGroup = { fg = c.lilac },
+  MiniClueDescSingle = { fg = c.fg },
+  MiniClueSeparator = { fg = c.muted },
+  MiniClueBorder = { fg = c.nr },
+  MiniClueTitle = { fg = c.sun, bold = true },
 
   -- indent-blankline, treesitter-context, render-markdown
   IblIndent = { fg = c.surface, nocombine = true },

@@ -15,7 +15,6 @@ github-cli
 git
 starship
 tokei
-tree
 trash-cli # /usr/bin/trash for the agent hooks
 wl-clipboard
 
@@ -42,9 +41,6 @@ mpv
 poppler
 qpdf
 xdelta3
-
-# Databases
-dbeaver
 
 # Applications
 bitwarden
@@ -104,4 +100,3 @@ scx-tools # scx_loader, configured by linux/scx_loader.toml
 
 # Fonts
 ttf-ibmplex-mono-nerd
-ttf-jetbrains-mono-nerd

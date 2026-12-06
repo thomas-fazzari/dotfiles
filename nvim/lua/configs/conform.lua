@@ -5,7 +5,7 @@ local options = {
     css = { "oxfmt" },
     fish = { "fish_indent" },
     fsharp = { "fantomas" },
-    go = { "goimports", "gofumpt" },
+    go = { lsp_format = "prefer" },
     html = { "oxfmt" },
     javascript = { "oxfmt" },
     javascriptreact = { "oxfmt" },
@@ -32,7 +32,8 @@ local options = {
     if vim.b[bufnr].autosaving then
       return nil
     end
-    return { timeout_ms = 2000, lsp_format = "never" }
+    -- conform defaults lsp_format to "never" when unset here, so the go entry can set "prefer"
+    return { timeout_ms = 2000 }
   end,
 }
 

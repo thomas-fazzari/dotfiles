@@ -44,23 +44,39 @@ return {
       vim.keymap.set({ "n", "x", "o" }, "<leader>j", function()
         jump2d.start(jump2d.builtin_opts.word_start)
       end, { desc = "Jump to a word" })
-    end,
-  },
 
-  {
-    "folke/which-key.nvim",
-    event = "VeryLazy",
-    opts = {
-      spec = {
-        { "<leader>a", group = "agent" },
-        { "<leader>d", group = "debug" },
-        { "<leader>f", group = "find/files" },
-        { "<leader>g", group = "git" },
-        { "<leader>h", group = "harpoon" },
-        { "<leader>l", group = "lsp" },
-        { "<leader>t", group = "test" },
-      },
-    },
+      local clue = require "mini.clue"
+      clue.setup {
+        triggers = {
+          { mode = { "n", "x" }, keys = "<Leader>" },
+          { mode = { "n", "x" }, keys = "g" },
+          { mode = { "n", "x" }, keys = "z" },
+          { mode = { "n", "x" }, keys = '"' },
+          { mode = { "n", "x" }, keys = "'" },
+          { mode = { "n", "x" }, keys = "`" },
+          { mode = { "n", "x" }, keys = "[" },
+          { mode = { "n", "x" }, keys = "]" },
+          { mode = { "i", "c" }, keys = "<C-r>" },
+          { mode = "n", keys = "<C-w>" },
+        },
+        clues = {
+          { mode = "n", keys = "<Leader>a", desc = "+agent" },
+          { mode = "n", keys = "<Leader>d", desc = "+debug" },
+          { mode = "n", keys = "<Leader>f", desc = "+find/files" },
+          { mode = "n", keys = "<Leader>g", desc = "+git" },
+          { mode = "n", keys = "<Leader>h", desc = "+harpoon" },
+          { mode = "n", keys = "<Leader>l", desc = "+lsp" },
+          { mode = "n", keys = "<Leader>t", desc = "+test" },
+          clue.gen_clues.g(),
+          clue.gen_clues.marks(),
+          clue.gen_clues.registers(),
+          clue.gen_clues.square_brackets(),
+          clue.gen_clues.windows(),
+          clue.gen_clues.z(),
+        },
+        window = { delay = 300 },
+      }
+    end,
   },
 
   {
@@ -86,11 +102,5 @@ return {
       -- background color over the transparent background
       legacy_computing_symbols_support = true,
     },
-  },
-
-  {
-    "rachartier/tiny-inline-diagnostic.nvim",
-    event = "VeryLazy",
-    opts = { blend = { factor = 0.22 } },
   },
 }

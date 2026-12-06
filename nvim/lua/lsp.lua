@@ -3,12 +3,12 @@
 vim.lsp.enable {
   "bashls",
   "cssls",
+  "emmylua_ls",
   "fish_lsp",
   "fsautocomplete",
   "gopls",
   "html",
   "jsonls",
-  "lua_ls",
   "markdown_oxide",
   "oxlint",
   "perlnavigator",
@@ -22,7 +22,7 @@ vim.lsp.enable {
 
 vim.diagnostic.config {
   underline = false,
-  virtual_text = false, -- tiny-inline-diagnostic renders them
+  virtual_text = { current_line = true },
   update_in_insert = false,
   severity_sort = true,
 }

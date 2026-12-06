@@ -6,13 +6,34 @@ tabRailAppIcons = false
 
 [borders]
 enabled = false
-width = 5.0
+width = 1.0
 
 [borders.color]
 alpha = 1.0
 blue = 0.979300037944676
 green = 1.0
 red = 0.08458520228437894
+
+[borders.glow]
+enabled = false
+opacity = 0.6
+radius = 8.0
+
+[borders.gradient]
+direction = "topLeftToBottomRight"
+enabled = false
+
+[borders.gradient.end]
+alpha = 1.0
+blue = 0.7
+green = 1.0
+red = 0.0
+
+[borders.gradient.start]
+alpha = 1.0
+blue = 1.0
+green = 0.4
+red = 0.0
 
 [clipboard]
 historyEnabled = false
@@ -52,7 +73,7 @@ top = 0.0
 
 [general]
 animationSpeed = 1.0
-animationsEnabled = true
+animationsEnabled = false
 defaultLayoutType = "niri"
 hotkeysEnabled = true
 hyperKeyModifiers = "Control+Option+Shift+Command"

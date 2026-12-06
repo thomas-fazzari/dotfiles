@@ -2,9 +2,6 @@
   "ignorePatterns": [
     "vscode/settings.json",
     "vscode/keybindings.json",
-    "zed/settings.json",
-    "zed/keymap.json",
-    ".zed/settings.json",
     "nvim/lazy-lock.json"
   ]
 }

@@ -1,5 +1,5 @@
 local dap = require "dap"
-local dapui = require "dapui"
+local dap_view = require "dap-view"
 
 local adapter = {
   type = "executable",
@@ -37,34 +37,14 @@ vim.fn.sign_define("DapBreakpoint", { text = "⚪", texthl = "DiagnosticInfo" })
 vim.fn.sign_define("DapStopped", { text = "🔴", texthl = "DiagnosticError" })
 vim.fn.sign_define("DapBreakpointRejected", { text = "⭕", texthl = "DiagnosticWarn" })
 
-dapui.setup {
-  expand_lines = true,
-  controls = { enabled = false },
-  floating = { border = "rounded" },
-  layouts = {
-    {
-      elements = {
-        { id = "scopes", size = 0.5 },
-        { id = "stacks", size = 0.5 },
-      },
-      size = 15,
-      position = "bottom",
-    },
-  },
+-- emmylua checks dapview.Config as the full config, even on an inline table with a cast, so we cast a local
+local view_config = {
+  winbar = { default_section = "scopes" },
+  hover = { border = "rounded" },
+  -- Opens with a session and closes when the last one ends
+  auto_toggle = true,
 }
-
-dap.listeners.before.attach.dapui_config = function()
-  dapui.open()
-end
-dap.listeners.before.launch.dapui_config = function()
-  dapui.open()
-end
-dap.listeners.before.event_terminated.dapui_config = function()
-  dapui.close()
-end
-dap.listeners.before.event_exited.dapui_config = function()
-  dapui.close()
-end
+dap_view.setup(view_config --[[@as dapview.Config]])
 
 local map = vim.keymap.set
 
@@ -97,13 +77,13 @@ map("n", "<leader>dl", function()
 end, { desc = "DAP: run last" })
 
 map("n", "<leader>du", function()
-  dapui.toggle()
+  dap_view.toggle()
 end, { desc = "DAP: toggle UI" })
 
 map({ "n", "v" }, "<leader>dw", function()
-  dapui.eval(nil, { enter = true })
+  dap_view.add_expr()
 end, { desc = "DAP: add to watches" })
 
 map({ "n", "v" }, "<leader>dk", function()
-  dapui.eval()
+  dap_view.hover()
 end, { desc = "DAP: peek value" })

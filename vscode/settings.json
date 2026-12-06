@@ -385,6 +385,7 @@
     "https://raw.githubusercontent.com/microsoft/vscode/": true,
     "https://schemastore.azurewebsites.net/": true,
     "https://spec.openapis.org/": true,
+    "https://unpkg.com": true,
     "https://www.schemastore.org/": true,
   },
   "update.showReleaseNotes": false,

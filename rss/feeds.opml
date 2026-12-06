@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  Source of truth for NetNewsWire and eilmeldung
+  Source of truth for eilmeldung
   Top-level outlines are folders, nested outlines are feeds
 -->
 <opml version="2.0">
@@ -25,6 +25,19 @@
       <outline type="rss" text="Xe Iaso" title="Xe Iaso" xmlUrl="https://xeiaso.net/blog.rss"/>
       <outline type="rss" text="Nikita Prokopov" title="Nikita Prokopov" xmlUrl="https://tonsky.me/atom.xml"/>
       <outline type="rss" text="Salvatore Sanfilippo" title="Salvatore Sanfilippo" xmlUrl="https://antirez.com/rss"/>
+      <outline type="rss" text="Mitchell Hashimoto" title="Mitchell Hashimoto" xmlUrl="https://mitchellh.com/feed.xml"/>
+      <outline type="rss" text="Mario Zechner" title="Mario Zechner" xmlUrl="https://mariozechner.at/rss.xml"/>
+    </outline>
+    <outline text="Architecture" title="Architecture">
+      <outline type="rss" text="Oskar Dudycz" title="Oskar Dudycz" xmlUrl="https://event-driven.io/rss.xml"/>
+      <outline type="rss" text="Jérémie Chassaing" title="Jérémie Chassaing" xmlUrl="https://thinkbeforecoding.com/feed/atom"/>
+      <outline type="rss" text="Scott Wlaschin" title="Scott Wlaschin" xmlUrl="https://fsharpforfunandprofit.com/index.xml"/>
+    </outline>
+    <outline text="Web" title="Web">
+      <outline type="rss" text="Solid Blog" title="Solid Blog" xmlUrl="https://www.solidjs.com/rss.xml"/>
+      <outline type="rss" text="Bun" title="Bun" xmlUrl="https://bun.com/rss.xml"/>
+      <outline type="rss" text="Oxc" title="Oxc" xmlUrl="https://oxc.rs/feeds/blog-en.atom"/>
+      <outline type="rss" text="Ladybird" title="Ladybird" xmlUrl="https://ladybird.org/posts.rss"/>
     </outline>
     <outline text="Rust" title="Rust">
       <outline type="rss" text="Rust Blog" title="Rust Blog" xmlUrl="https://blog.rust-lang.org/feed.xml"/>
@@ -81,6 +94,7 @@
       <outline type="rss" text="Jane Street" title="Jane Street" xmlUrl="https://blog.janestreet.com/feed.xml"/>
       <outline type="rss" text="Planet OCaml" title="Planet OCaml" xmlUrl="https://ocaml.org/feed.xml"/>
       <outline type="rss" text="Anil Madhavapeddy" title="Anil Madhavapeddy" xmlUrl="https://anil.recoil.org/news.xml"/>
+      <outline type="rss" text="F# Weekly" title="F# Weekly" xmlUrl="https://sergeytihon.com/feed/"/>
     </outline>
     <outline text="Perl" title="Perl">
       <outline type="rss" text="perl.com" title="perl.com" xmlUrl="https://www.perl.com/article/index.xml"/>
@@ -96,11 +110,16 @@
       <outline type="rss" text="Stefan Mischook" title="Stefan Mischook" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFyUBW72KU30dfAYWLVNZO8Q"/>
       <outline type="rss" text="TJ DeVries" title="TJ DeVries" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFd3dNckv1Za2coSaHGHl5aA"/>
       <outline type="rss" text="Anthony GG" title="Anthony GG" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFIjIAXXsX4YMYeFj-LP42-Q"/>
-      <outline type="rss" text="JirayaTV Replay" title="JirayaTV Replay" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFwQz-rOwFoPSWEDF2TffYgQ"/>
       <outline type="rss" text="Kyle Cook" title="Kyle Cook" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFqj0nJDbz27eMHfhzUkwDbA"/>
       <outline type="rss" text="javidx9" title="javidx9" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULF-yuWVUplUJZvieEligKBkA"/>
       <outline type="rss" text="The Effortless Academic" title="The Effortless Academic" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFGLngnnI7547OHDEiU8eQSw"/>
       <outline type="rss" text="tokyospliff" title="tokyospliff" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFalOFVbIxEAWIV5LHGkKcnw"/>
+      <outline type="rss" text="Loïc Rust" title="Loïc Rust" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULF7pZxiHqiE7JbW_TSr3vgtA"/>
+      <outline type="rss" text="Boomer Ranting in the Woods" title="Boomer Ranting in the Woods" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFMkMs3Val6p1J6ZJe-TJ65Q"/>
+      <outline type="rss" text="Devoxx France" title="Devoxx France" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFsVPQfo5RZErDL41LoWvk0A"/>
+      <outline type="rss" text="absolute_bajoding" title="absolute_bajoding" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFQAA-Km9eqqN0xMdQzGQjiQ"/>
+      <outline type="rss" text="Techlore" title="Techlore" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFs6KfncB4OV6Vug4o_bzijg"/>
+      <outline type="rss" text="Domain-Driven Design Europe" title="Domain-Driven Design Europe" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULF3PGn-hQdbtRiqxZK9XBGqQ"/>
       <outline type="rss" text="Tsoding" title="Tsoding" xmlUrl="https://www.youtube.com/feeds/videos.xml?channel_id=UCrqM0Ym_NbK1fqeQG2VIohg"/>
     </outline>
   </body>

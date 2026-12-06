@@ -28,7 +28,7 @@ end, { desc = "Close buffer" })
 map("n", "<leader>c", "gcc", { remap = true, desc = "Toggle comment" })
 map("x", "<leader>c", "gc", { remap = true, desc = "Toggle comment" })
 map({ "n", "x" }, "<leader>fm", function()
-  require("conform").format { lsp_format = "never" }
+  require("conform").format()
 end, { desc = "Format" })
 
 -- Search: fff for files and text, fzf-lua for the rest

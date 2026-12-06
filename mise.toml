@@ -26,25 +26,23 @@ dotnet = "11.0.100"
 "dotnet:ThomasFazzari.RoslynBridge" = "latest"
 "dotnet:vpk" = "latest"
 fd = "latest"
-"github:bnjbvr/cargo-machete" = "latest"
 "github:christo-auer/eilmeldung" = "latest"
+"github:EmmyLuaLs/emmylua-analyzer-rust" = { version = "latest", platforms = { macos-arm64 = { asset_pattern = "emmylua_ls-darwin-arm64.tar.gz" }, linux-x64 = { asset_pattern = "emmylua_ls-linux-x64.tar.gz" } } }
 "github:Feel-ix-343/markdown-oxide" = "latest"
 "github:nextest-rs/nextest" = { version = "latest", version_prefix = "cargo-nextest-" }
 "github:Samsung/netcoredbg" = { version = "latest", platforms = { macos-arm64 = { asset_pattern = "netcoredbg-osx-arm64.zip" }, linux-x64 = { asset_pattern = "netcoredbg-linux-amd64.tar.gz" } } }
 go = "1.27"
-"go:golang.org/x/tools/cmd/goimports" = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
-gofumpt = "latest"
 golangci-lint = "latest"
 hyperfine = "latest"
-jq = "latest"
-just = "latest"
-lua-language-server = "latest"
+jaq = "latest"
 mr-boxington = "latest"
 ninja = "latest"
 node = "26"
+"npm:agent-browser" = "latest"
 "npm:bash-language-server" = "latest"
 "npm:fish-lsp" = "latest"
+"npm:impeccable" = "latest"
 "npm:perlnavigator-server" = { version = "latest", allow_low_downloads = true }
 "npm:typescript" = "latest"
 "npm:yaml-language-server" = "latest"
@@ -81,6 +79,8 @@ yq = "latest"
 
 [settings]
 lockfile = true
+# Pi releases ship fixes I want the same day, so skip the default 24h release-age delay
+minimum_release_age_excludes = ["pi"]
 # Otherwise the global rust entry sets RUSTUP_TOOLCHAIN, which overrides each project's rust-toolchain.toml
 idiomatic_version_file_enable_tools = ["rust"]
 
@@ -90,6 +90,10 @@ idiomatic_version_file_enable_tools = ["rust"]
 [wrappers.cargo]
 command = "mbx"
 env = { MBX_CARGO_SHIM_MODE = "1" }
+
+# jaq replaces jq (scripts, skills and agents keep calling jq)
+[wrappers.jq]
+command = "jaq"
 
 [env]
 # Perl::Critic and Perl::Tidy install their scripts into the keg-only Homebrew perl
