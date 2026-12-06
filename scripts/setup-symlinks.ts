@@ -39,8 +39,8 @@ const links: Record<typeof os, Link[]> = {
     ["Library/Application Support/Code/User/settings.json", "vscode/settings.json"],
     ["Library/Application Support/Code/User/keybindings.json", "vscode/keybindings.json"],
     [".config/ghostty/os.ghostty", "macos/ghostty.conf"],
-    [".config/omniwm/settings.toml", "macos/omniwm/settings.toml"],
-    [".config/omniwm/shell/shell.toml", "macos/omniwm/shell/shell.toml"],
+    [".config/omniwm/settings.luau", "macos/omniwm/settings.luau"],
+    [".config/omniwm/shell/shell.luau", "macos/omniwm/shell/shell.luau"],
     [".config/omniwm/shell/dotfiles", "macos/omniwm/shell/dotfiles"],
     [".config/rex/init.lua", "terminal/rex/init.lua"],
     [
