@@ -107,6 +107,7 @@ description = "Full machine setup"
 run = [
   # Private submodules need `gh auth login` first, symlinks skips their links until they exist
   "git submodule update --init || echo 'warning: some submodules could not be initialized' >&2",
+  { task = "t3:policy" },
   { task = "apps:install" },
   { task = "vscode" },
   { task = "tools" },
@@ -206,6 +207,13 @@ run = "scripts/setup-symlinks.ts"
 [tasks."symlinks:check"]
 description = "Reports missing, wrong or stale links without changing anything"
 run = "scripts/setup-symlinks.ts --check"
+
+[tasks."t3:policy"]
+description = "Installs the T3 Code managed policy (telemetry and T3 Connect off) on macOS, then restart T3 Code"
+run = """
+{% if os() == "macos" %}sudo install -d -m 755 '/Library/Application Support/T3Code'
+sudo install -o root -g wheel -m 644 macos/t3code/policy.json '/Library/Application Support/T3Code/policy.json'
+{% endif %}"""
 
 [tasks.theme]
 description = "Switches the color theme to a directory of themes/ (keeps the current one when omitted), then relinks the configs, rebuilds bat's theme cache and sets the theme's wallpaper"

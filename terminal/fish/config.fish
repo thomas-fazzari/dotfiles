@@ -2,6 +2,9 @@ set -q DOTFILES; or set -g DOTFILES (path resolve (status filename) | path dirna
 
 # Environment
 set -gx DOTNET_CLI_TELEMETRY_OPTOUT true
+# Cross-tool telemetry opt-out
+set -gx DO_NOT_TRACK 1
+# macos/t3code/pi-t3 repeats the pi variables for T3 Code
 set -gx PI_CACHE_RETENTION long
 set -gx PI_FFF_MULTIGREP 1
 # delta reads BAT_THEME too
