@@ -1,4 +1,3 @@
 #!/bin/sh
 export PI_CACHE_RETENTION=long
-export PI_FFF_MULTIGREP=1
 exec pi "$@"

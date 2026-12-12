@@ -1,8 +1,6 @@
 # Restore with:
 #   brew bundle --file ~/Dev/dotfiles/macos/Brewfile
 
-tap "dmtrKovalenko/fff"
-
 # Core CLI (rest is in mise.toml)
 brew "btop"
 brew "coreutils"
@@ -20,7 +18,6 @@ brew "starship"
 brew "tokei"
 
 # Dev tools
-brew "dmtrKovalenko/fff/fff-mcp"
 brew "llvm@22"
 brew "make"
 brew "perl"

@@ -6,7 +6,6 @@ set -gx DOTNET_CLI_TELEMETRY_OPTOUT true
 set -gx DO_NOT_TRACK 1
 # macos/t3code/pi-t3 repeats the pi variables for T3 Code
 set -gx PI_CACHE_RETENTION long
-set -gx PI_FFF_MULTIGREP 1
 # delta reads BAT_THEME too
 set -gx BAT_THEME current
 set -gx EZA_CONFIG_DIR ~/.config/eza
