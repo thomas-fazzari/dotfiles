@@ -10,7 +10,6 @@ set -gx PI_CACHE_RETENTION long
 set -gx BAT_THEME current
 set -gx EZA_CONFIG_DIR ~/.config/eza
 
-# PATH: later calls are prepended in front of earlier ones
 if test -d /opt/homebrew
     set -gx TERMINAL /Applications/Ghostty.app/Contents/MacOS/ghostty
 
@@ -18,12 +17,9 @@ if test -d /opt/homebrew
     set -gx HOMEBREW_PREFIX /opt/homebrew
     set -gx HOMEBREW_CELLAR /opt/homebrew/Cellar
     set -gx HOMEBREW_REPOSITORY /opt/homebrew
-
-    fish_add_path -gmP /opt/homebrew/bin /opt/homebrew/sbin
 else
     set -gx TERMINAL ghostty
 end
-fish_add_path -gP ~/go/bin ~/.local/bin ~/.cargo/bin
 
 status is-interactive; or return
 
@@ -60,14 +56,11 @@ set -gx FZF_ALT_C_COMMAND 'fd --type d --hidden --follow --exclude .git'
 set -gx FZF_DEFAULT_OPTS '--height 40% --layout=reverse --border' $fzf_theme_opts
 fzf --fish | source
 
-# mise activates itself through Homebrew's vendor_conf.d on macOS
-test -d /opt/homebrew; or mise activate fish | source
-
 # Prompt: past prompts collapse to the prompt char
 function starship_transient_prompt_func
     starship module character $argv
 end
-starship init fish | source
+starship init fish --print-full-init | source
 enable_transience
 
 # Added by OrbStack: command-line tools and integration

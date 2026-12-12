@@ -7,9 +7,14 @@ disable = [
   "claude_code",
   "codex", # no longer used
   "github_cli_skills", # managed in pi-config, not via gh
-  "uv", # from mise
-  "cargo", # from mise
-  "pip3", # from mise
+  # mise manages the tools and their versions
+  "uv",
+  "cargo",
+  "pip3",
+  "pi",
+  "typst",
+  "node",
+  "bun_packages",
 ]
 cleanup = true
 assume_yes = true
@@ -17,7 +22,7 @@ ask_retry = false
 notify_end = "on_failure"
 
 [commands]
-"uv tools" = "uv tool upgrade --all"
+"Pi extensions" = "pi update --extensions"
 
 [brew]
 autoremove = true

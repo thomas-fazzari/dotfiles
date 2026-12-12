@@ -141,17 +141,12 @@ run = """
 pacman -Qqe | grep -vxF -e "$(sed -e 's/#.*//' -e 's/[[:space:]]*$//' -e '/^$/d' linux/packages.txt)" -e "$installer"
 {% endif %}"""
 
-[tasks.audit]
-description = "Reports reclaimable disk space, broken dotfile links and system health without changing anything"
-run = "agentic/pi-config/agent/skills/dd-audit/scripts/audit.ts"
-
 [tasks.doctor]
-description = "Runs every read-only check (links, app dependencies, system health) and fails if any of them does"
+description = "Checks dotfile links, app dependencies and mise tools"
 run = '''
 status=0
-mise run symlinks:check || status=1
-mise run apps || status=1
-mise run audit || status=1
+mise run --skip-tools --continue-on-error symlinks:check ::: apps || status=1
+mise install --dry-run-code || status=1
 exit $status
 '''
 

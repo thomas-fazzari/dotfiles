@@ -22,6 +22,7 @@ const common: Link[] = [
   [".config/mise/config.toml", "mise.toml"],
   [".config/mise/mise.lock", "mise.lock"],
   [".config/topgrade.toml", `${os}/topgrade.toml`],
+  [".config/fish/conf.d/mise-activate.fish", "terminal/fish/mise-activate.fish"],
   [".config/fish/config.fish", "terminal/fish/config.fish"],
   [".config/fish/functions", "terminal/fish/functions"],
   [".gitconfig", "git/.gitconfig"],
