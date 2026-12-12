@@ -19,6 +19,7 @@ const common: Link[] = [
   [".config/ghostty/config.ghostty", "terminal/ghostty/config"],
   [".config/btop/btop.conf", "btop/btop.conf"],
   [".config/nvim", "nvim"],
+  [".local/bin/ra-clippy", "scripts/ra-clippy"],
   [".config/mise/config.toml", "mise.toml"],
   [".config/mise/mise.lock", "mise.lock"],
   [".config/topgrade.toml", `${os}/topgrade.toml`],
@@ -90,10 +91,7 @@ const rendered: Record<typeof os, Copy[]> = {
     [
       ".config/Code/User/settings.json",
       "vscode/settings.json",
-      (source) =>
-        source
-          .replaceAll("/Users/thomas/Library/Application Support/mbx", `${home}/.local/share/mbx`)
-          .replaceAll("/Users/thomas", home),
+      (source) => source.replaceAll("/Users/thomas", home),
     ],
   ],
 };
@@ -114,12 +112,22 @@ function clear(path: string, keepBackup: boolean): void {
   fs.mkdirSync(dirname(path), { recursive: true });
 }
 
+function missing(source: string): boolean {
+  // torrenting submodule is optional on new machines
+  if (source.startsWith("macos/torrenting/")) {
+    console.warn(`skip optional file ${source}`);
+    return false;
+  }
+  console.error(`missing source ${source}`);
+  process.exitCode = 1;
+  return true;
+}
+
 function syncLink([name, to]: Link): boolean {
   const link = `${home}/${name}`;
   const target = `${dotfiles}/${to}`;
   if (!fs.existsSync(target)) {
-    console.error(`skip ${link}: missing target ${target}`);
-    return false;
+    return missing(to);
   }
   const current = readLink(link);
   if (current === target) {
@@ -143,8 +151,7 @@ function syncCopy([name, from, render]: Copy, keepBackup: boolean): boolean {
   const file = `${home}/${name}`;
   const source = `${dotfiles}/${from}`;
   if (!fs.existsSync(source)) {
-    console.error(`skip ${file}: missing source ${source}`);
-    return false;
+    return missing(from);
   }
   const content = render(fs.readFileSync(source, "utf8"));
   const linked = readLink(file) !== undefined;
@@ -173,4 +180,6 @@ const drift = [
   ...generated.map((copy) => syncCopy(copy, false)),
   ...rendered[os].map((copy) => syncCopy(copy, true)),
 ];
-process.exitCode = check && drift.includes(true) ? 1 : 0;
+if (check && drift.includes(true)) {
+  process.exitCode = 1;
+}

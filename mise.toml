@@ -152,7 +152,12 @@ exit $status
 
 [tasks.lgtm]
 description = "Starts the local Grafana LGTM container for Pi telemetry (Grafana on :3000, OTLP on :4318)"
-run = "docker start lgtm"
+run = '''
+if test -f "$HOME/Dev/pi-otlp/scripts/lgtm.sh"; then
+  exec mise -C "$HOME/Dev/pi-otlp" run lgtm.sh
+fi
+exec docker start lgtm
+'''
 
 [tasks.zen]
 description = "Rebuilds linux/zen/user.js from the latest BetterZen plus linux/zen/user-overrides.js and links it with linux/zen/userChrome.css into the default Zen profile"
@@ -166,7 +171,7 @@ run = "bun install"
 description = "Formats the Lua, shell and TypeScript files"
 run = [
   "stylua nvim themes",
-  "shfmt -w $(git ls-files '*.sh')",
+  "shfmt -w macos/t3code/pi-t3 scripts/ra-clippy agentic/pi-config/setup.sh",
   "oxfmt scripts/*.ts vscode/*.ts linux/zen/*.ts agentic/pi-config/agent/skills/*/scripts/*.ts",
 ]
 
@@ -174,13 +179,16 @@ run = [
 description = "Checks Lua, shell and TypeScript formatting, runs shellcheck, then lints and typechecks the TypeScript scripts"
 run = '''
 stylua --check nvim themes
-sh=$(git ls-files '*.sh')
-shellcheck $sh
-shfmt -d $sh
+shellcheck macos/t3code/pi-t3 scripts/ra-clippy agentic/pi-config/setup.sh
+shfmt -d macos/t3code/pi-t3 scripts/ra-clippy agentic/pi-config/setup.sh
+for file in terminal/fish/*.fish terminal/fish/functions/*.fish; do
+  fish -n "$file"
+done
 ts="scripts/*.ts vscode/*.ts linux/zen/*.ts agentic/pi-config/agent/skills/*/scripts/*.ts"
 oxfmt --check $ts
 tsc -p tsconfig.json
 bun run oxlint --config oxlint.json --deny-warnings --report-unused-disable-directives $ts
+mise -C agentic/pi-config run lint
 '''
 
 [tasks.perl]
@@ -191,8 +199,7 @@ run = "{% if os() == 'macos' %}cpanm --notest --quiet Perl::Critic{% endif %}"
 description = "Links the Pi configuration from the agentic/pi-config submodule and installs its packages"
 run = [
   "test -e agentic/pi-config/setup.sh || git submodule update --init agentic/pi-config",
-  "bash agentic/pi-config/setup.sh",
-  "mise -C agentic/pi-config run packages",
+  "mise -C agentic/pi-config run setup",
 ]
 
 [tasks.symlinks]

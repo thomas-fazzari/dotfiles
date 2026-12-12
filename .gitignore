@@ -49,5 +49,4 @@
 **/node_modules/
 **/.env
 **/.env.*
-/nvim/lazy-lock.json
 /themes/current

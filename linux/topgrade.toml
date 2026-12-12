@@ -7,6 +7,11 @@ disable = [
   "uv", # from mise
   "cargo", # from mise
   "pip3", # from mise
+  "pi", # mise manages the CLI
+  "node",
+  "bun_packages",
+  "typst",
+  "github_cli_skills", # managed in pi-config
 ]
 cleanup = true
 assume_yes = true
@@ -14,6 +19,7 @@ ask_retry = false
 notify_end = "on_failure"
 
 [commands]
+"Pi extensions" = "pi update --extensions"
 "uv tools" = "uv tool upgrade --all"
 
 [linux]

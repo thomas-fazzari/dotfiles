@@ -65,22 +65,7 @@ return {
           default_settings = {
             ["rust-analyzer"] = {
               cargo = { buildScripts = { enable = true } },
-              -- Clippy through mbx's Cargo shim
-              check = {
-                overrideCommand = {
-                  vim.fs.joinpath(
-                    vim.env.HOME,
-                    vim.fn.has "mac" == 1 and "Library/Application Support" or ".local/share",
-                    "mbx/bin/cargo"
-                  ),
-                  "clippy",
-                  "--workspace",
-                  "--all-targets",
-                  "--target-dir",
-                  "target/rust-analyzer",
-                  "--message-format=json",
-                },
-              },
+              check = { overrideCommand = { vim.fn.expand "~/.local/bin/ra-clippy" } },
               procMacro = { enable = true },
               imports = { granularity = { group = "module" } },
               inlayHints = {

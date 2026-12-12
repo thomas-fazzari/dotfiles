@@ -1,0 +1,8 @@
+#!/bin/sh
+# Use the same Cargo shim in GUI editors and terminals, even when mise isn't on PATH.
+case "$(uname -s)" in
+Darwin) shim="$HOME/Library/Application Support/mbx/bin/cargo" ;;
+*) shim="$HOME/.local/share/mbx/bin/cargo" ;;
+esac
+[ -x "$shim" ] || shim=cargo
+exec "$shim" clippy --workspace --all-targets --target-dir target/rust-analyzer --message-format=json

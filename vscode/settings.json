@@ -157,16 +157,7 @@
       "namespace": false,
     },
   },
-  // Clippy through mbx's Cargo shim
-  "rust-analyzer.check.overrideCommand": [
-    "/Users/thomas/Library/Application Support/mbx/bin/cargo",
-    "clippy",
-    "--workspace",
-    "--all-targets",
-    "--target-dir",
-    "target/rust-analyzer",
-    "--message-format=json",
-  ],
+  "rust-analyzer.check.overrideCommand": ["/Users/thomas/.local/bin/ra-clippy"],
   // Formatters
   "csharpier.dev.disableCSharpierServer": true,
   "oxc.path.oxfmt": "/Users/thomas/.local/share/mise/shims/oxfmt",

@@ -346,7 +346,7 @@ backend = "core:dotnet"
 specifiers = ["11.0.100"]
 
 [[tools."dotnet:ThomasFazzari.RoslynBridge"]]
-version = "3.0.2"
+version = "3.0.3"
 backend = "dotnet:ThomasFazzari.RoslynBridge"
 specifiers = ["latest"]
 
