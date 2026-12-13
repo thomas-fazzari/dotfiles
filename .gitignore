@@ -19,6 +19,8 @@
 !/btop/**
 !/git/
 !/git/**
+!/jetbrains/
+!/jetbrains/**
 !/linux/
 !/linux/**
 !/macos/

@@ -1,0 +1,19 @@
+<keymap version="1" name="CustomKeymaps" parent="VSCode OSX">
+  <action id="ActivateBookmarksToolWindow" />
+  <action id="ActivateTerminalToolWindow">
+    <keyboard-shortcut first-keystroke="ctrl meta enter" />
+  </action>
+  <action id="RunAnything" />
+  <action id="TW.MoveToNextSplitter">
+    <keyboard-shortcut first-keystroke="ctrl meta l" />
+  </action>
+  <action id="TW.MoveToPreviousSplitter">
+    <keyboard-shortcut first-keystroke="ctrl meta h" />
+  </action>
+  <action id="TW.SplitRight">
+    <keyboard-shortcut first-keystroke="ctrl meta s" />
+  </action>
+  <action id="Terminal.CloseTab">
+    <keyboard-shortcut first-keystroke="ctrl meta k" />
+  </action>
+</keymap>

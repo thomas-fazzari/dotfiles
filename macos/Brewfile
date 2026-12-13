@@ -56,6 +56,7 @@ cask "proton-mail-bridge"
 cask "proton-pass"
 cask "protonvpn"
 cask "rex-app"
+cask "rider"
 cask "t3-code@nightly"
 cask "visual-studio-code"
 

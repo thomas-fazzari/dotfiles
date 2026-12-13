@@ -1,0 +1,5 @@
+<application>
+  <component name="com.intellij.csharpier.global">
+    <option name="runOnSave" value="true" />
+  </component>
+</application>

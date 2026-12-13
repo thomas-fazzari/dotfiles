@@ -1,0 +1,121 @@
+let mapleader = " "
+
+set relativenumber
+set number
+set scrolloff=6
+set ignorecase
+set smartcase
+set incsearch
+set hlsearch
+set clipboard=unnamedplus
+set timeoutlen=400
+set ideajoin
+set idearefactormode=keep
+
+Plug 'machakann/vim-highlightedyank'
+Plug 'tpope/vim-commentary'
+Plug 'tpope/vim-surround'
+set easymotion
+set which-key
+let g:WhichKey_ShowVimActions = "true"
+
+" Vim owns these in the editor; the IDE keeps them elsewhere
+sethandler <C-h> a:vim
+sethandler <C-j> a:vim
+sethandler <C-k> a:vim
+sethandler <C-l> a:vim
+sethandler <C-s> a:ide
+
+nnoremap ; :
+nnoremap : ;
+inoremap jk <Esc>
+nnoremap <Esc> :nohlsearch<CR>
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+nmap <Tab> <Action>(NextTab)
+nmap <S-Tab> <Action>(PreviousTab)
+nmap <leader>x <Action>(CloseContent)
+nmap <leader>c <Action>(CommentByLineComment)
+xmap <leader>c <Action>(CommentByLineComment)
+nmap <leader>fm <Action>(ReformatCode)
+xmap <leader>fm <Action>(ReformatCode)
+
+" Find / files
+nmap <leader>ff <Action>(GotoFile)
+nmap <leader>fg <Action>(FindInPath)
+nmap <leader>fr <Action>(ReplaceInPath)
+nmap <leader>fb <Action>(Switcher)
+nmap <leader>fp <Action>(GotoAction)
+nmap <leader>e <Action>(ActivateProjectToolWindow)
+nmap <leader>fe <Action>(SelectInProjectView)
+nmap - <Action>(SelectInProjectView)
+nmap <leader>fn <Action>(NewElement)
+nmap <leader>fd <Action>(SafeDelete)
+
+" LSP
+nmap gd <Action>(GotoDeclaration)
+nmap gD <Action>(GotoDeclaration)
+nmap gr <Action>(ShowUsages)
+nmap gi <Action>(GotoImplementation)
+nmap gt <Action>(GotoTypeDeclaration)
+nmap gpd <Action>(QuickImplementations)
+nmap gpi <Action>(QuickImplementations)
+nmap gpt <Action>(QuickTypeDefinition)
+nmap <leader>lr <Action>(RenameElement)
+nmap <leader>q <Action>(ShowIntentionActions)
+xmap <leader>q <Action>(ShowIntentionActions)
+nmap <leader>le <Action>(ShowErrorDescription)
+nmap <leader>ld <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>lD <Action>(ActivateProblemsViewToolWindow)
+nmap <leader>ls <Action>(FileStructurePopup)
+nmap <leader>lS <Action>(GotoSymbol)
+nmap <leader>lh <Action>(ToggleInlayHintsGloballyAction)
+
+" Git
+nmap ]h <Action>(VcsShowNextChangeMarker)
+nmap [h <Action>(VcsShowPrevChangeMarker)
+nmap <leader>gh <Action>(VcsShowCurrentChangeMarker)
+nmap <leader>gr <Action>(Vcs.RollbackChangedLines)
+nmap <leader>gb <Action>(Annotate)
+nmap <leader>gg <Action>(ActivateCommitToolWindow)
+nmap <leader>gd <Action>(Vcs.Show.Local.Changes)
+nmap <leader>gl <Action>(Vcs.ShowTabbedFileHistory)
+nmap <leader>gc <Action>(Git.Branches)
+nmap <leader>gn <Action>(Git.CreateNewBranch)
+nmap <leader>gp <Action>(Git.Pull)
+
+" Harpoon
+nmap <leader>ha <Action>(HarpoonerAddFile)
+nmap <leader>hh <Action>(HarpoonerQuickMenu)
+nmap <leader>hp <Action>(HarpoonerOpenPreviousFile)
+nmap <leader>h1 <Action>(HarpoonerOpenFile0)
+nmap <leader>h2 <Action>(HarpoonerOpenFile1)
+nmap <leader>h3 <Action>(HarpoonerOpenFile2)
+nmap <leader>h4 <Action>(HarpoonerOpenFile3)
+nmap <leader>h5 <Action>(HarpoonerOpenFile4)
+
+" Jump
+map <leader>j <Plug>(easymotion-bd-w)
+
+" Debug
+nmap <F5> <Action>(Resume)
+nmap <F8> <Action>(StepOut)
+nmap <F9> <Action>(ToggleLineBreakpoint)
+nmap <F10> <Action>(StepOver)
+nmap <F11> <Action>(StepInto)
+nmap <leader>du <Action>(ActivateDebugToolWindow)
+nmap <leader>dw <Action>(Debugger.AddToWatch)
+xmap <leader>dw <Action>(Debugger.AddToWatch)
+nmap <leader>dk <Action>(QuickEvaluateExpression)
+xmap <leader>dk <Action>(QuickEvaluateExpression)
+nmap <leader>dr <Action>(EvaluateExpression)
+nmap <leader>dt <Action>(RiderUnitTestDebugContextAction)
+
+" Test
+nmap <leader>tt <Action>(RiderUnitTestRunContextAction)
+nmap <leader>tf <Action>(RiderUnitTestRunContextAction)
+nmap <leader>tl <Action>(RiderUnitTestRepeatPreviousRunAction)
+nmap <leader>ts <Action>(ActivateUnitTestsToolWindow)
+nmap <leader>tS <Action>(RiderUnitTestSessionAbortAction)

@@ -1,0 +1,11 @@
+<idea-plugin>
+  <id>dotfiles.dark-plus-black</id>
+  <name>Dark+ Black</name>
+  <version>1.0.0</version>
+  <vendor>dotfiles</vendor>
+  <description>Port of VS Code's Dark+ Black theme on top of Islands Dark.</description>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="dotfiles-dark-plus-black" path="/themes/DarkPlusBlack.theme.json" targetUi="islands" />
+  </extensions>
+</idea-plugin>

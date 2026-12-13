@@ -36,8 +36,25 @@ const common: Link[] = [
   [".config/eza/theme.yml", "themes/current/eza.yml"],
 ];
 
+// Per-file links: Rider rewrites the rest of its config dir, which is named after the version
+const rider = "Library/Application Support/JetBrains/Rider2026.3";
+const riderFiles = [
+  "options/editor.xml",
+  "options/editor-font.xml",
+  "options/terminal-font.xml",
+  "options/ide.general.xml",
+  "options/laf.xml",
+  "options/keymap.xml",
+  "options/CSharpierPlugin.xml",
+  "keymaps/CustomKeymaps.xml",
+  "plugins/dark-plus-black",
+  "disabled_plugins.txt",
+];
+
 const links: Record<typeof os, Link[]> = {
   macos: [
+    [".ideavimrc", "jetbrains/ideavimrc"],
+    ...riderFiles.map((file): Link => [`${rider}/${file}`, `jetbrains/${file}`]),
     ["Library/Application Support/Code/User/settings.json", "vscode/settings.json"],
     ["Library/Application Support/Code/User/keybindings.json", "vscode/keybindings.json"],
     [".config/ghostty/os.ghostty", "macos/ghostty.conf"],
