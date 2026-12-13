@@ -159,10 +159,6 @@ fi
 exec docker start lgtm
 '''
 
-[tasks.zen]
-description = "Rebuilds linux/zen/user.js from the latest BetterZen plus linux/zen/user-overrides.js and links it with linux/zen/userChrome.css into the default Zen profile"
-run = "linux/zen/update-userjs.ts"
-
 [tasks.deps]
 description = "Installs the dependencies, type definitions and type-aware linter of the TypeScript scripts"
 run = "bun install"
@@ -172,7 +168,7 @@ description = "Formats the Lua, shell and TypeScript files"
 run = [
   "stylua nvim themes",
   "shfmt -w macos/t3code/pi-t3 scripts/ra-clippy agentic/pi-config/setup.sh",
-  "oxfmt scripts/*.ts vscode/*.ts linux/zen/*.ts agentic/pi-config/agent/skills/*/scripts/*.ts",
+  "oxfmt scripts/*.ts vscode/*.ts agentic/pi-config/agent/skills/*/scripts/*.ts",
 ]
 
 [tasks.lint]
@@ -184,7 +180,7 @@ shfmt -d macos/t3code/pi-t3 scripts/ra-clippy agentic/pi-config/setup.sh
 for file in terminal/fish/*.fish terminal/fish/functions/*.fish; do
   fish -n "$file"
 done
-ts="scripts/*.ts vscode/*.ts linux/zen/*.ts agentic/pi-config/agent/skills/*/scripts/*.ts"
+ts="scripts/*.ts vscode/*.ts agentic/pi-config/agent/skills/*/scripts/*.ts"
 oxfmt --check $ts
 tsc -p tsconfig.json
 bun run oxlint --config oxlint.json --deny-warnings --report-unused-disable-directives $ts

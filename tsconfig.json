@@ -16,7 +16,6 @@
   "include": [
     "scripts/*.ts",
     "vscode/*.ts",
-    "linux/zen/*.ts",
     "agentic/pi-config/agent/skills/*/scripts/*.ts"
   ]
 }

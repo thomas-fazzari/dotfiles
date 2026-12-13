@@ -50,6 +50,7 @@ docker-compose
 flatpak
 fuse2 # AppImages
 ghostty
+helium-browser-bin
 kid3-qt
 obsidian
 onlyoffice-bin
@@ -57,7 +58,6 @@ proton-mail-bin
 protonmail-bridge
 tailscale
 visual-studio-code-bin
-zen-browser-bin
 
 # Desktop: niri + DankMaterialShell
 # alfred: the DMS launcher, keka: File Roller

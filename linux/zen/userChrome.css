@@ -1,9 +1,0 @@
-.zen-browser-generic-background::before,
-.zen-browser-generic-background::after {
-  background: #111720 !important;
-  opacity: 1 !important;
-}
-
-.zen-browser-grain {
-  display: none !important;
-}
