@@ -1,0 +1,71 @@
+[options]
+focus_follows_mouse = false
+mouse_follows_focus = false
+preset_column_widths = [0.33333, 0.5, 0.66667, 1.0]
+window_resize_step = 0.1
+animation_speed = 20
+
+[swipe.scroll]
+modifier = "alt + shift"
+
+[overview]
+live_previews = 0
+
+[decorations]
+workspace_menu_status = false
+workspace_popup_status = false
+
+[decorations.menu]
+enabled = false
+
+[decorations.active.border]
+enabled = true
+color = "#346BF1"
+width = 2.0
+
+[windows.gaps]
+title = ".*"
+horizontal_padding = 12
+vertical_padding = 12
+
+[bindings]
+window_focus_west = "alt - h"
+window_focus_south = "alt - j"
+window_focus_north = "alt - k"
+window_focus_east = "alt - l"
+window_focus_managed = "alt - tab"
+window_focus_first = "alt - home"
+window_focus_last = "alt - end"
+window_focus_1 = "ctrl + alt - 1"
+window_focus_2 = "ctrl + alt - 2"
+window_focus_3 = "ctrl + alt - 3"
+window_focus_4 = "ctrl + alt - 4"
+window_focus_5 = "ctrl + alt - 5"
+window_focus_6 = "ctrl + alt - 6"
+window_focus_7 = "ctrl + alt - 7"
+window_focus_8 = "ctrl + alt - 8"
+window_focus_9 = "ctrl + alt - 9"
+
+window_swap_west = "alt + shift - h"
+window_swap_south = "alt + shift - j"
+window_swap_north = "alt + shift - k"
+window_swap_east = "alt + shift - l"
+window_swap_first = "ctrl + alt - home"
+window_swap_last = "ctrl + alt - end"
+
+window_resize = "alt - r"
+window_step_shrink = "alt - minus"
+window_step_grow = "alt - equal"
+window_vertical_step_shrink = "alt + shift - minus"
+window_vertical_step_grow = "alt + shift - equal"
+window_fullwidth = ["alt - return", "ctrl + alt - uparrow"]
+window_equalize = "alt - b"
+window_balance = "alt + shift - b"
+
+window_stack = "alt - g"
+window_expel = "alt + shift - g"
+window_tabbeddisplay = "alt - t"
+window_manage = "alt - space"
+window_raise_floating = "alt + shift - r"
+
+overview = "ctrl - uparrow"

@@ -1,0 +1,33 @@
+[misc]
+pre_sudo = true
+disable = [
+  "system",
+  "containers",
+  "git_repos",
+  "claude_code",
+  "codex",
+  "github_cli_skills",
+  "uv",
+  "cargo",
+  "pip3",
+  "pi",
+  "typst",
+  "node",
+  "bun_packages",
+]
+cleanup = true
+assume_yes = true
+ask_retry = false
+notify_end = "on_failure"
+
+[commands]
+"Pi extensions" = "pi update --extensions"
+
+[brew]
+autoremove = true
+
+[vscode]
+cleanup_obsolete_extensions = true
+
+[rustup]
+channels = ["stable"]

@@ -1,0 +1,161 @@
+min_version = "2026.9.0"
+
+[tools]
+"aqua:neovim/neovim" = "latest"
+"aqua:taiki-e/cargo-llvm-cov" = "latest"
+actionlint = "latest"
+ast-grep = "latest"
+bat = "latest"
+bun = "latest"
+cargo-deny = "latest"
+"cargo:cargo-sweep" = "latest"
+cmake = "latest"
+delta = "latest"
+difftastic = "latest"
+dotnet = "11.0.100"
+"dotnet:csharpier" = "1.4.0"
+"dotnet:dotnet-ef" = "latest"
+"dotnet:dotnet-outdated-tool" = "latest"
+"dotnet:fantomas" = "latest"
+"dotnet:fsautocomplete" = "latest"
+"dotnet:ilspycmd" = "latest"
+"dotnet:roslyn-language-server" = "latest"
+"dotnet:ThomasFazzari.RoslynBridge" = "latest"
+"dotnet:vpk" = "latest"
+emmylua_check = { version = "latest", asset_pattern = "emmylua_check-darwin-arm64.tar.gz" }
+fd = "latest"
+"github:christo-auer/eilmeldung" = "latest"
+"github:EmmyLuaLs/emmylua-analyzer-rust" = { version = "latest", asset_pattern = "emmylua_ls-darwin-arm64.tar.gz" }
+"github:Feel-ix-343/markdown-oxide" = "latest"
+"github:nextest-rs/nextest" = { version = "latest", version_prefix = "cargo-nextest-" }
+"github:Samsung/netcoredbg" = { version = "latest", asset_pattern = "netcoredbg-osx-arm64.zip" }
+go = "1.27"
+"go:golang.org/x/tools/gopls" = "latest"
+golangci-lint = "latest"
+hyperfine = "latest"
+jaq = "latest"
+java = "temurin-25"
+mr-boxington = "latest"
+ninja = "latest"
+node = "26"
+"npm:agent-browser" = "latest"
+"npm:bash-language-server" = "latest"
+"npm:fish-lsp" = "latest"
+"npm:impeccable" = "latest"
+"npm:perlnavigator-server" = { version = "latest", allow_low_downloads = true }
+"npm:typescript" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+"npm:yaml-language-server" = "latest"
+oxfmt = "latest"
+oxlint = "latest"
+pi = "latest"
+powershell = "latest"
+python = "3.14"
+ripgrep = "latest"
+rtk = "latest"
+ruff = "latest"
+rumdl = "latest"
+rust = { version = "stable", profile = "minimal", components = [
+  "rust-analyzer",
+  "rust-src",
+  "rustfmt",
+  "clippy",
+  "llvm-tools",
+] }
+sd = "latest"
+shellcheck = "latest"
+shfmt = "latest"
+sqlc = "latest"
+stylua = "latest"
+tinymist = "latest"
+tombi = "latest"
+topgrade = "latest"
+tree-sitter = "latest"
+ty = "latest"
+typst = "latest"
+typstyle = "latest"
+uv = "latest"
+
+[tool_alias]
+emmylua_check = "github:EmmyLuaLs/emmylua-analyzer-rust"
+
+[settings]
+lockfile = true
+minimum_release_age_excludes = ["pi"]
+# See https://mise.jdx.dev/lang/rust.html
+idiomatic_version_file_enable_tools = ["rust"]
+
+[wrappers.cargo]
+command = "mbx"
+env = { MBX_CARGO_SHIM_MODE = "1" }
+
+[wrappers.jq]
+command = "jaq"
+
+[env]
+_.path = ["/opt/homebrew/opt/perl/bin", "~/.local/bin"]
+
+# See https://mise.jdx.dev/dotfiles.html#deploy-from-a-repository
+[dotfiles]
+"~/.config/mise/config.toml" = "~/Dev/dotfiles/mise.toml"
+"~/.config/mise/mise.lock" = "~/Dev/dotfiles/mise.lock"
+"~/.config/mise/conf.d" = "~/Dev/dotfiles/mise/conf.d"
+
+[bootstrap.repos]
+"~/Dev/agents" = { url = "https://github.com/thomas-fazzari/agents", optional = true }
+"~/Dev/rss" = { url = "https://github.com/thomas-fazzari/rss", optional = true }
+
+[task_config]
+dir = "~/Dev/dotfiles"
+includes = ["~/Dev/dotfiles/mise/tasks"]
+
+[tasks.setup]
+description = "Full machine setup"
+run = [
+  "mise bootstrap repos apply --yes --skip-dirty",
+  { task = "t3:policy" },
+  { task = "apps:install" },
+  { task = "vscode" },
+  { task = "tools" },
+  { task = "perl" },
+  "mise dot apply --yes",
+  "mise bootstrap macos defaults apply --yes",
+  # See https://github.com/sharkdp/bat#adding-new-themes
+  "bat cache --build >/dev/null",
+  # See https://github.com/karinushka/paneru
+  "RUST_LOG=warn paneru install && paneru start",
+  { task = "agents" },
+  "mise -C ~/Dev/rss dot apply --yes",
+]
+
+[tasks.apps]
+description = "Reports missing or outdated macos/Brewfile dependencies without installing anything"
+run = "brew bundle check --verbose --file macos/Brewfile"
+
+[tasks."apps:install"]
+description = "Installs and upgrades macos/Brewfile dependencies"
+run = "brew bundle install --file macos/Brewfile"
+
+[tasks."apps:prune"]
+description = "Lists installed apps that are not in macos/Brewfile (pass --force to uninstall them)"
+run = "brew bundle cleanup --file macos/Brewfile"
+
+[tasks.fmt]
+description = "Formats the Lua files"
+run = ["stylua nvim vscode mise"]
+
+[tasks.perl]
+description = "Installs Perl::Critic into the Homebrew perl for PerlNavigator (Perl::Tidy ships with it)"
+run = "cpanm --notest --quiet Perl::Critic"
+
+[tasks.agents]
+description = "Deploys the agent configuration of ~/Dev/agents"
+run = ["mise bootstrap repos apply --yes --skip-dirty", "mise -C ~/Dev/agents run setup"]
+
+[tasks.tools]
+description = "Installs the mise-managed tools listed under [tools]"
+run = "mise install"
+
+[tasks.vscode]
+description = "Creates the VS Code profiles of vscode/extensions.lua and installs their extensions"
+run = "vscode/setup-extensions.lua"

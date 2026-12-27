@@ -1,0 +1,110 @@
+[user]
+	name = thomas-fazzari
+	email = 122701528+thomas-fazzari@users.noreply.github.com
+
+[gpg]
+	format = ssh
+
+[gpg "ssh"]
+	# See https://git-scm.com/docs/git-config#Documentation/git-config.txt-gpgsshdefaultKeyCommand
+	defaultKeyCommand = "sh -c 'ssh-add -q --apple-load-keychain 2>/dev/null; sed s/^/key::/ ~/.ssh/id_ed25519.pub'"
+
+[core]
+	autocrlf = input
+	excludesfile = ~/.gitignore_global
+	fsmonitor = false
+	pager = delta
+	untrackedcache = true
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	navigate = true
+	line-numbers = true
+	hyperlinks = true
+	minus-style = syntax "#370e0d"
+	minus-non-emph-style = syntax "#370e0d"
+	minus-emph-style = syntax "#571614"
+	minus-empty-line-marker-style = syntax "#370e0d"
+	line-numbers-minus-style = "#f85149"
+	plus-style = syntax "#09220e"
+	plus-non-emph-style = syntax "#09220e"
+	plus-emph-style = syntax "#0e3616"
+	plus-empty-line-marker-style = syntax "#09220e"
+	line-numbers-plus-style = "#2ea043"
+	line-numbers-zero-style = "#444444"
+
+[init]
+	defaultBranch = master
+
+[fetch]
+	prune = true
+	all = true
+
+[pull]
+	ff = only
+
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+	useForceIfIncludes = true
+
+[rebase]
+	autoStash = true
+	autoSquash = true
+	updateRefs = true
+
+[branch]
+	sort = -committerdate
+
+[tag]
+	sort = version:refname
+
+[commit]
+	gpgSign = true
+	verbose = true
+
+[help]
+	autocorrect = prompt
+
+[merge]
+	conflictstyle = zdiff3
+
+[diff]
+	algorithm = histogram
+	colorMoved = zebra
+	colorMovedWS = allow-indentation-change
+	mnemonicPrefix = true
+
+[column]
+	ui = auto
+
+[rerere]
+	enabled = true
+	autoUpdate = true
+
+[alias]
+	s = status
+	co = checkout
+	b = branch
+	c = commit
+	cm = commit -m
+	ca = commit --amend
+	pf = push --force-with-lease
+	unstage = reset HEAD --
+	last = log -1 HEAD
+	lg = log --graph --oneline --decorate --all
+	aliases = config --get-regexp ^alias\\.
+	undo = reset HEAD~1 --mixed
+	dft = -c diff.external=difft diff
+	dlog = -c diff.external=difft log -p --ext-diff
+	dshow = -c diff.external=difft show --ext-diff
+
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential

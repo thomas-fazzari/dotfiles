@@ -1,0 +1,15 @@
+[dotfiles]
+"~/.config/ghostty/config.ghostty" = "~/Dev/dotfiles/terminal/ghostty/config"
+"~/.config/fish/conf.d/mise-activate.fish" = "~/Dev/dotfiles/terminal/fish/mise-activate.fish"
+"~/.config/fish/config.fish" = "~/Dev/dotfiles/terminal/fish/config.fish"
+"~/.config/fish/functions" = "~/Dev/dotfiles/terminal/fish/functions"
+"~/.config/starship.toml" = "~/Dev/dotfiles/terminal/starship/starship.toml"
+"~/.config/bat/themes/dark-plus-black.tmTheme" = "~/Dev/dotfiles/terminal/bat/dark-plus-black.tmTheme"
+"~/.config/eza/theme.yml" = "~/Dev/dotfiles/terminal/eza/theme.yml"
+"~/.config/btop/btop.conf" = "~/Dev/dotfiles/btop/btop.conf"
+"~/.config/btop/themes/dark-plus-black.theme" = "~/Dev/dotfiles/btop/dark-plus-black.theme"
+"~/.config/nvim" = "~/Dev/dotfiles/nvim"
+# See https://github.com/JohnnyMorganz/StyLua#finding-the-configuration
+"~/.config/.stylua.toml" = "~/Dev/dotfiles/.stylua.toml"
+"~/.gitconfig" = "~/Dev/dotfiles/git/.gitconfig"
+"~/.gitignore_global" = "~/Dev/dotfiles/git/.gitignore_global"

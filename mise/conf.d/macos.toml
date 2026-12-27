@@ -1,0 +1,8 @@
+[dotfiles]
+"~/.config/topgrade.toml" = "~/Dev/dotfiles/macos/topgrade.toml"
+"~/.config/paneru/paneru.toml" = "~/Dev/dotfiles/macos/paneru.toml"
+"~/Library/Application Support/Code/User/settings.json" = "~/Dev/dotfiles/vscode/settings.json"
+"~/Library/Application Support/Code/User/keybindings.json" = "~/Dev/dotfiles/vscode/keybindings.json"
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+AppleIconAppearanceTheme = "RegularDark"
