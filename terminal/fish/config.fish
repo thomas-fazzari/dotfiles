@@ -62,6 +62,7 @@ set -gx FZF_CTRL_T_COMMAND $FZF_DEFAULT_COMMAND
 set -gx FZF_ALT_C_COMMAND 'fd --type d --hidden --follow --exclude .git'
 set -gx FZF_DEFAULT_OPTS '--height 40% --layout=reverse --border' $fzf_theme_opts
 fzf --fish | source
+atuin init fish --disable-up-arrow | source
 
 function starship_transient_prompt_func
     starship module character $argv

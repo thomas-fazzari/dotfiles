@@ -3,6 +3,7 @@
 "~/.config/fish/conf.d/mise-activate.fish" = "~/Dev/dotfiles/terminal/fish/mise-activate.fish"
 "~/.config/fish/config.fish" = "~/Dev/dotfiles/terminal/fish/config.fish"
 "~/.config/fish/functions" = "~/Dev/dotfiles/terminal/fish/functions"
+"~/.atuin/config.toml" = "~/Dev/dotfiles/terminal/atuin/config.toml"
 "~/.config/starship.toml" = "~/Dev/dotfiles/terminal/starship/starship.toml"
 "~/.config/bat/themes/dark-plus-black.tmTheme" = "~/Dev/dotfiles/terminal/bat/dark-plus-black.tmTheme"
 "~/.config/eza/theme.yml" = "~/Dev/dotfiles/terminal/eza/theme.yml"

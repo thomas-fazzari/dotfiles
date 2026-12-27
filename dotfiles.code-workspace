@@ -1,6 +1,9 @@
 {
   "folders": [{ "path": "." }],
   "settings": {
+    "[jsonc]": {
+      "editor.formatOnSave": false,
+    },
     "files.associations": {
       "**/git/.gitignore_global": "ignore",
     },

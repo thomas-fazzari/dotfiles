@@ -1,0 +1,10 @@
+auto_sync = true
+update_check = false
+search_mode = "fuzzy"
+filter_mode = "global"
+bind_up_arrow = false
+workspaces = true
+style = "compact"
+inline_height = 20
+invert = true
+enter_accept = true

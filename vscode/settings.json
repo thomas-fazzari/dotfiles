@@ -11,8 +11,8 @@
       "textMateRules": [
         {
           "scope": ["entity.name.type", "entity.other.inherited-class"],
-          "settings": { "fontStyle": "" },
-        },
+          "settings": { "fontStyle": "" }
+        }
       ],
     },
   },
@@ -26,6 +26,7 @@
   "editor.renderLineHighlight": "gutter",
   "editor.lineNumbers": "relative",
   "editor.minimap.enabled": false,
+  "editor.mouseWheelZoom": true,
   "editor.stickyScroll.enabled": false,
   "editor.formatOnPaste": true,
   "editor.formatOnSave": true,
@@ -190,6 +191,7 @@
       "source.organizeImports": "explicit",
     },
   },
+  "python.languageServer": "None",
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.codeActionsOnSave": {

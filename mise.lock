@@ -140,6 +140,41 @@ checksum = "sha256:84f40ecf1732d4c3adf62a1a5e4b4d02f825f05cf82acdfcd71a85e7100fe
 url = "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-apple-darwin.zip"
 url_api = "https://api.github.com/repos/ast-grep/ast-grep/releases/assets/871895237"
 
+[[tools.atuin]]
+version = "18.29.0"
+backend = "aqua:atuinsh/atuin"
+specifiers = ["latest"]
+
+[tools.atuin."platforms.linux-x64"]
+checksum = "sha256:5cfb3fdd75cbc5ca17c3d709381d67fc2dcc83f34234c957264dad0a15d3cca6"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259889"
+provenance = "github-attestations"
+
+[tools.atuin."platforms.linux-x64-baseline"]
+checksum = "sha256:5cfb3fdd75cbc5ca17c3d709381d67fc2dcc83f34234c957264dad0a15d3cca6"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259889"
+provenance = "github-attestations"
+
+[tools.atuin."platforms.linux-x64-musl"]
+checksum = "sha256:69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259916"
+provenance = "github-attestations"
+
+[tools.atuin."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259916"
+provenance = "github-attestations"
+
+[tools.atuin."platforms.macos-arm64"]
+checksum = "sha256:229223e86a7fa265c168e644a17452a63c56aaad5bed6682ed47e43aaa595ffd"
+url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259477"
+provenance = "github-attestations"
+
 [[tools.bat]]
 version = "0.27.0"
 backend = "aqua:sharkdp/bat"
@@ -911,13 +946,13 @@ specifiers = ["latest"]
 
 [[tools."npm:bash-language-server"]]
 version = "5.8.1"
-aube = { path = ".mise/locks/npm-bash-language-server/5.8.1", digest = "sha256:8884e71e19a3bb70df45b356a06194f6c0cf3e99f83f1332f8ca26a62eacb6ef" }
+aube = { path = ".mise/locks/npm-bash-language-server/5.8.1", digest = "sha256:583fc2e5b4571e2e9c6dfdefb252e29eb95a628e93526d697c15b4f18cb341ba" }
 backend = "npm:bash-language-server"
 specifiers = ["latest"]
 
 [[tools."npm:fish-lsp"]]
 version = "1.1.5"
-aube = { path = ".mise/locks/npm-fish-lsp/1.1.5", digest = "sha256:7f05ed3fd0810bc0d94781fb7657d43405345efdfd982b8023998825da2866a7" }
+aube = { path = ".mise/locks/npm-fish-lsp/1.1.5", digest = "sha256:99f23b011a17b7d463fd0d426c053bcf9a66927eb36be8441a718a09ec805399" }
 backend = "npm:fish-lsp"
 specifiers = ["latest"]
 
@@ -929,7 +964,7 @@ specifiers = ["latest"]
 
 [[tools."npm:perlnavigator-server"]]
 version = "0.8.20"
-aube = { path = ".mise/locks/npm-perlnavigator-server/0.8.20~2cc8e1b9", digest = "sha256:c33cabd28079ff04a9fd8f8c2a08247079794fea8d996c48ef08355392079553" }
+aube = { path = ".mise/locks/npm-perlnavigator-server/0.8.20~2cc8e1b9", digest = "sha256:316aeae5b20fb436ca7f57348bf8a1b2f165c68d952111d52d0a59aabd110712" }
 backend = "npm:perlnavigator-server"
 specifiers = ["latest"]
 
@@ -950,7 +985,7 @@ specifiers = ["latest"]
 
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
-aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:f14f9558f1769c0512641de8d5616c039d5428aa64c46fdf60f0082e960a60b8" }
+aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:f074596384a9c3336cda6a03b347a45b2a864738ae3fc008a3ca92f98de283bc" }
 backend = "npm:yaml-language-server"
 specifiers = ["latest"]
 
