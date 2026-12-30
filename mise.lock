@@ -386,7 +386,7 @@ backend = "core:dotnet"
 specifiers = ["11.0.100"]
 
 [[tools."dotnet:ThomasFazzari.RoslynBridge"]]
-version = "3.1.0"
+version = "3.2.0"
 backend = "dotnet:ThomasFazzari.RoslynBridge"
 specifiers = ["latest"]
 
@@ -988,6 +988,44 @@ version = "2.0.0"
 aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:f074596384a9c3336cda6a03b347a45b2a864738ae3fc008a3ca92f98de283bc" }
 backend = "npm:yaml-language-server"
 specifiers = ["latest"]
+
+[[tools.opencode]]
+version = "2.6.7"
+backend = "github:anomalyco/opencode"
+specifiers = ["latest"]
+
+[tools.opencode.options]
+version_prefix = "v"
+
+[tools.opencode."platforms.linux-x64"]
+checksum = "sha256:528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/920878750"
+provenance = "github-attestations"
+
+[tools.opencode."platforms.linux-x64-baseline"]
+checksum = "sha256:528ca8f31e1260ac12e3a1898227637fec5254fd0286f0b56dbe740b8ba87217"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/920878750"
+provenance = "github-attestations"
+
+[tools.opencode."platforms.linux-x64-musl"]
+checksum = "sha256:18c3cc58bf2b81da9722d435e7af45609d194b3a504dc2cbf5806785176451a6"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/920878714"
+provenance = "github-attestations"
+
+[tools.opencode."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:18c3cc58bf2b81da9722d435e7af45609d194b3a504dc2cbf5806785176451a6"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/920878714"
+provenance = "github-attestations"
+
+[tools.opencode."platforms.macos-arm64"]
+checksum = "sha256:d9e33dc8611784f98bfdf290a43fa3cd08c6c3da81e241bea583fe09c728ce51"
+url = "https://github.com/anomalyco/opencode/releases/download/v2.6.7/opencode-darwin-arm64.zip"
+url_api = "https://api.github.com/repos/anomalyco/opencode/releases/assets/920875256"
+provenance = "github-attestations"
 
 [[tools.oxfmt]]
 version = "0.84.0"
