@@ -3,6 +3,9 @@
 "~/.config/paneru/paneru.toml" = "~/Dev/dotfiles/macos/paneru.toml"
 "~/Library/Application Support/Code/User/settings.json" = "~/Dev/dotfiles/vscode/settings.json"
 "~/Library/Application Support/Code/User/keybindings.json" = "~/Dev/dotfiles/vscode/keybindings.json"
+"~/.config/zed/settings.json" = "~/Dev/dotfiles/zed/settings.json"
+"~/.config/zed/keymap.json" = "~/Dev/dotfiles/zed/keymap.json"
+"~/.config/zed/themes/dark-plus-black.json" = "~/Dev/dotfiles/zed/themes/dark-plus-black.json"
 
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
 AppleIconAppearanceTheme = "RegularDark"

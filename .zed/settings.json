@@ -1,0 +1,6 @@
+{
+  "file_scan_exclusions": ["...", ".mise", ".rumdl_cache"],
+  "languages": {
+    "JSONC": { "format_on_save": "off" }
+  }
+}

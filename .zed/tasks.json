@@ -1,0 +1,5 @@
+[
+  { "label": "lint", "command": "mise run lint" },
+  { "label": "fmt", "command": "mise run fmt" },
+  { "label": "doctor", "command": "mise run doctor" }
+]

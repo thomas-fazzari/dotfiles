@@ -1,0 +1,156 @@
+{
+  "cli_default_open_behavior": "existing_window",
+  "theme": "Dark+ Black",
+  "icon_theme": "Material Icon Theme",
+  "buffer_font_family": "BlexMono Nerd Font Mono",
+  "buffer_font_size": 16,
+  "buffer_font_weight": 500,
+  "buffer_line_height": { "custom": 1.375 },
+
+  "vim_mode": true,
+  "vim": { "highlight_on_yank_duration": 250 },
+  "which_key": { "enabled": true },
+  "relative_line_numbers": "enabled",
+  "vertical_scroll_margin": 6,
+  "current_line_highlight": "gutter",
+  "mouse_wheel_zoom": true,
+  "soft_wrap": "editor_width",
+  "tab_size": 2,
+  "use_smartcase_search": true,
+  "snippet_sort_order": "top",
+  "semantic_tokens": "combined",
+  "colorize_brackets": true,
+  "auto_signature_help": true,
+  "lsp_results_location": "picker",
+  "inlay_hints": { "enabled": true },
+  "diagnostics": { "inline": { "enabled": true } },
+
+  "toolbar": { "breadcrumbs": false, "quick_actions": false, "selections_menu": false },
+  "tab_bar": { "show_nav_history_buttons": false, "show_tab_bar_buttons": false },
+  "tabs": { "file_icons": true, "git_status": true },
+  "preview_tabs": { "enabled": false },
+  "title_bar": { "show_onboarding_banner": false, "show_sign_in": false, "show_user_menu": false },
+  "project_panel": { "dock": "left", "diagnostic_badges": true, "git_status_indicator": true },
+  "git_panel": {
+    "dock": "left",
+    "group_by": "staging",
+    "entry_primary_click_action": "file_diff",
+    "show_count_badge": true
+  },
+  "collaboration_panel": { "button": false },
+
+  // A save after the delay does not format the file
+  "autosave": { "after_delay": { "milliseconds": 2000 } },
+  "format_on_save": "on",
+  "git": { "auto_fetch": { "enabled": true }, "inline_blame": { "enabled": false } },
+  "terminal": {
+    "shell": { "program": "/opt/homebrew/bin/fish" },
+    "font_size": 14,
+    "blinking": "on",
+    "copy_on_select": true,
+    "option_as_meta": true
+  },
+
+  "disable_ai": true,
+  "telemetry": { "diagnostics": false, "metrics": false },
+
+  "auto_install_extensions": {
+    "emmylua": true,
+    "fish": true,
+    "git-firefly": true,
+    "golangci-lint": true,
+    "material-icon-theme": true,
+    "oxc": true,
+    "rainbow-csv": true,
+    "rumdl": true,
+    "sql": true,
+    "tombi": true,
+    "toml": true,
+    "tsgo": true
+  },
+  "file_types": {
+    // The lua extension also claims .lua, but its server ignores .emmyrc.json
+    "EmmyLua": ["lua"],
+    "JSONC": ["*.code-workspace", "**/vscode/{settings,keybindings}.json"]
+  },
+
+  "formatter": { "language_server": { "name": "oxfmt" } },
+  "languages": {
+    "EmmyLua": {
+      "formatter": {
+        "external": { "command": "stylua", "arguments": ["--stdin-filepath", "{buffer_path}", "-"] }
+      }
+    },
+    "Fish": {
+      "tab_size": 4,
+      "formatter": { "external": { "command": "fish_indent" } }
+    },
+    "Go": { "tab_size": 4, "formatter": "language_server" },
+    "Go Mod": { "formatter": "language_server" },
+    "Go Work": { "formatter": "language_server" },
+    "JavaScript": {
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."],
+      "code_actions_on_format": { "source.fixAll.oxc": true }
+    },
+    "Python": {
+      "tab_size": 4,
+      "language_servers": ["ty", "ruff", "!basedpyright", "..."],
+      "formatter": { "language_server": { "name": "ruff" } },
+      "code_actions_on_format": { "source.fixAll.ruff": true }
+    },
+    "Rust": { "tab_size": 4, "formatter": "language_server" },
+    "Shell Script": {
+      "formatter": {
+        "external": { "command": "shfmt", "arguments": ["--filename", "{buffer_path}"] }
+      }
+    },
+    "TOML": { "language_servers": ["tombi", "!taplo", "..."] },
+    "TSX": {
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."],
+      "code_actions_on_format": { "source.fixAll.oxc": true }
+    },
+    "TypeScript": {
+      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."],
+      "code_actions_on_format": { "source.fixAll.oxc": true }
+    }
+  },
+  "lsp": {
+    "golangci-lint": {
+      "initialization_options": {
+        "command": [
+          "golangci-lint",
+          "run",
+          "--fast-only",
+          "--output.json.path",
+          "stdout",
+          "--show-stats=false",
+          "--output.text.path="
+        ]
+      }
+    },
+    "gopls": {
+      "initialization_options": { "semanticTokens": true }
+    },
+    "oxfmt": {
+      "binary": {
+        "path": "/Users/thomas/.local/share/mise/shims/oxfmt",
+        "arguments": ["--lsp"]
+      }
+    },
+    "rust-analyzer": {
+      "initialization_options": {
+        "check": {
+          "overrideCommand": [
+            "/Users/thomas/Library/Application Support/mbx/bin/cargo",
+            "clippy",
+            "--workspace",
+            "--all-targets",
+            "--target-dir",
+            "target/rust-analyzer",
+            "--message-format=json"
+          ]
+        }
+      }
+    }
+  }
+}

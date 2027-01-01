@@ -3,10 +3,11 @@
 !/.emmyrc.json
 !/.stylua.toml
 !/.gitignore
-!/dotfiles.code-workspace
 !/mise.toml
 !/mise.lock
 
+!/.zed/
+!/.zed/**
 !/btop/
 !/btop/**
 !/git/
@@ -23,6 +24,8 @@
 !/vscode/**
 !/wallpapers/
 !/wallpapers/**
+!/zed/
+!/zed/**
 
 
 **/.DS_Store

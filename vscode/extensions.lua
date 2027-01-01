@@ -1,3 +1,20 @@
+local csharp = {
+  "ms-dotnettools.csdevkit",
+  "ms-dotnettools.csharp",
+  "ms-dotnettools.vscode-dotnet-runtime",
+  "csharpier.csharpier-vscode",
+  "microsoft-aspire.aspire-vscode",
+}
+
+local web = {
+  "oven.bun-vscode",
+  "stylelint.vscode-stylelint",
+  "sporiley.css-auto-prefix",
+  "vitest.explorer",
+  "ms-playwright.playwright",
+  "yoavbls.pretty-ts-errors",
+}
+
 return {
   base = {
     "vscodevim.vim",
@@ -21,47 +38,10 @@ return {
     "tomoki1207.pdf",
     "hverlin.mise-vscode",
     "ms-vscode-remote.remote-containers",
-    "tangzx.emmylua",
-    "actboy168.lua-debug",
-    "johnnymorganz.stylua",
   },
 
   profiles = {
-    ["csharp.devkit"] = {
-      "ms-dotnettools.csdevkit",
-      "ms-dotnettools.csharp",
-      "ms-dotnettools.vscode-dotnet-runtime",
-      "csharpier.csharpier-vscode",
-      "microsoft-aspire.aspire-vscode",
-    },
-
-    fsharp = {
-      "ionide.ionide-fsharp",
-    },
-
-    go = {
-      "golang.go",
-    },
-
-    python = {
-      "astral-sh.ty",
-      "charliermarsh.ruff",
-      "ms-python.python",
-      "ms-python.debugpy",
-      "ms-python.vscode-python-envs",
-    },
-
-    rust = {
-      "rust-lang.rust-analyzer",
-      "vadimcn.vscode-lldb",
-    },
-
-    web = {
-      "oven.bun-vscode",
-      "stylelint.vscode-stylelint",
-      "sporiley.css-auto-prefix",
-      "vitest.explorer",
-      "yoavbls.pretty-ts-errors",
-    },
+    ["csharp.devkit"] = csharp,
+    ["csharp.fullstack"] = vim.list_extend(vim.list_extend({}, csharp), web),
   },
 }

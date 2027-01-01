@@ -1,5 +1,5 @@
 #!/usr/bin/env -S nvim -l
---MISE description="Lints the Lua and fish files, then the agents repository"
+--MISE description="Lints the Lua and fish files"
 local run_in_terminal = require "mise.lib.run_in_terminal"
 
 local lua_dirs = { "nvim", "vscode", "mise" }
@@ -20,5 +20,4 @@ os.remove(plugins_config)
 for _, fish in ipairs(vim.fn.glob("terminal/fish/**/*.fish", false, true)) do
   ok = run_in_terminal { "fish", "-n", fish } and ok
 end
-ok = run_in_terminal { "mise", "-C", vim.fs.normalize "~/Dev/agents", "run", "lint" } and ok
 os.exit(ok and 0 or 1)

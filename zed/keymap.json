@@ -1,0 +1,86 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "ctrl-cmd-enter": "terminal_panel::Toggle"
+    }
+  },
+  {
+    "context": "Terminal",
+    "bindings": {
+      "ctrl-cmd-s": "pane::SplitRight",
+      "ctrl-cmd-k": "pane::CloseActiveItem",
+      "ctrl-cmd-h": "workspace::ActivatePaneLeft",
+      "ctrl-cmd-l": "workspace::ActivatePaneRight"
+    }
+  },
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      "j k": "vim::NormalBefore"
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "space c": "editor::ToggleComments",
+      "space j": "vim::HelixJumpToWord",
+      "space q": "editor::ToggleCodeActions"
+    }
+  },
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      "ctrl-s": "workspace::Save",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "tab": "pane::ActivateNextItem",
+      "shift-tab": "pane::ActivatePreviousItem",
+
+      // The default "g r" chords would delay "g r"
+      "g r a": null,
+      "g r i": null,
+      "g r n": null,
+      "g r r": null,
+      "g r t": null,
+      "g r": "editor::FindAllReferences",
+      "g i": "editor::GoToImplementation",
+      "g t": "editor::GoToTypeDefinition",
+
+      "space x": "pane::CloseActiveItem",
+      // Select the file in the project panel, then press % (new file)
+      "space f n": ["workspace::SendKeystrokes", "cmd-shift-e %"],
+
+      // Pinned tabs come first and act as Harpoon marks
+      "space h a": "pane::TogglePinTab",
+      "space h h": "tab_switcher::Toggle",
+      "space h 1": ["pane::ActivateItem", 0],
+      "space h 2": ["pane::ActivateItem", 1],
+      "space h 3": ["pane::ActivateItem", 2],
+      "space h 4": ["pane::ActivateItem", 3],
+      "space h 5": ["pane::ActivateItem", 4]
+    }
+  },
+  {
+    "context": "(vim_mode == normal && !menu) || EmptyPane || (ProjectPanel && not_editing)",
+    "bindings": {
+      "space e": "workspace::ToggleLeftDock",
+      "space f e": "project_panel::ToggleFocus",
+      "space f f": "file_finder::Toggle",
+      "space f g": "pane::DeploySearch",
+      "space f r": ["pane::DeploySearch", { "replace_enabled": true }],
+      "space f p": "command_palette::Toggle",
+      "space g c": "git::Branch",
+      "space g p": "git::Pull"
+    }
+  },
+  {
+    "context": "ProjectPanel && not_editing",
+    "bindings": {
+      "ctrl-l": "project_panel::ToggleFocus",
+      "space f d": "project_panel::Trash"
+    }
+  }
+]

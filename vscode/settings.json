@@ -41,6 +41,7 @@
   "workbench.browser.showInTitleBar": false,
   "workbench.editor.editorActionsLocation": "hidden",
   "workbench.layoutControl.enabled": false,
+  "workbench.activityBar.location": "bottom",
   "breadcrumbs.enabled": false,
   "workbench.startupEditor": "newUntitledFile",
   "workbench.editor.enablePreview": false,
@@ -64,7 +65,6 @@
     "*.slnx": "xml",
     "*.targets": "xml",
     "*.xaml": "xml",
-    "*.luau": "lua",
   },
   "json.schemas": [
     { "fileMatch": ["**/vscode/settings.json"], "url": "vscode://schemas/settings/user" },
@@ -94,10 +94,6 @@
   },
   "search.followSymlinks": false,
   "search.smartCase": true,
-  "search.exclude": {
-    "**/.ruff_cache": true,
-    "**/.pytest_cache": true,
-  },
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmDelete": false,
   "explorer.confirmPasteNative": false,
@@ -117,8 +113,6 @@
     "*.razor": "${capture}.razor.cs, ${capture}.razor.css",
     "*.resx": "${capture}.Designer.cs",
     "*.xaml": "${capture}.xaml.cs",
-    "Cargo.toml": "Cargo.lock",
-    "go.mod": "go.sum, go.work, go.work.sum",
     "*.sqlite": "${capture}.${extname}-*",
     "*.db": "${capture}.${extname}-*",
     "*.sqlite3": "${capture}.${extname}-*",
@@ -137,33 +131,11 @@
   "git.autofetch": true,
   "git.confirmSync": false,
   "git.enableSmartCommit": true,
-  "go.lintTool": "golangci-lint-v2",
-  "go.lintFlags": ["--fast-only"],
-  "go.toolsManagement.autoUpdate": true,
-  "gopls": {
-    "ui.semanticTokens": true,
-    "ui.semanticTokenTypes": {
-      "namespace": false,
-    },
-  },
-  "rust-analyzer.check.overrideCommand": [
-    "/Users/thomas/Library/Application Support/mbx/bin/cargo",
-    "clippy",
-    "--workspace",
-    "--all-targets",
-    "--target-dir",
-    "target/rust-analyzer",
-    "--message-format=json",
-  ],
   "csharpier.dev.disableCSharpierServer": true,
   "oxc.path.oxfmt": "/Users/thomas/.local/share/mise/shims/oxfmt",
-  "stylua.styluaPath": "/Users/thomas/.local/share/mise/shims/stylua",
   "[csharp]": {
     "editor.defaultFormatter": "csharpier.csharpier-vscode",
     "editor.inlayHints.enabled": "off",
-  },
-  "[fsharp]": {
-    "editor.defaultFormatter": "Ionide.Ionide-fsharp",
   },
   "[javascript][javascriptreact][typescript][typescriptreact]": {
     "editor.defaultFormatter": "oxc.oxc-vscode",
@@ -180,27 +152,6 @@
     "editor.codeActionsOnSave": {
       "source.fixAll.stylelint": "explicit",
     },
-  },
-  "[go.mod]": {
-    "editor.defaultFormatter": "golang.go",
-  },
-  "[go]": {
-    "editor.defaultFormatter": "golang.go",
-    "editor.tabSize": 4,
-    "editor.codeActionsOnSave": {
-      "source.organizeImports": "explicit",
-    },
-  },
-  "python.languageServer": "None",
-  "[python]": {
-    "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.codeActionsOnSave": {
-      "source.organizeImports.ruff": "explicit",
-      "source.fixAll.ruff": "explicit",
-    },
-  },
-  "[lua]": {
-    "editor.defaultFormatter": "JohnnyMorganz.stylua",
   },
   "keyboard.dispatch": "keyCode",
   "vim.easymotion": true,
